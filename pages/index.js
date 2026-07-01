@@ -16,7 +16,29 @@ import UCuenca from './components/ucuenca'
 
  
 export default function Home() {
-  const [reveal, setReveal] = useState("")
+  const REVEAL_GROUPS = {
+    eclipse: "eclipse",
+    raja: "raja",
+    eltiempo: "periodicos",
+    bienal: "periodicos",
+    lynx: "periodicos",
+    bgmagazine: "periodicos",
+    ubank: "ubank",
+    airpals: "tambien",
+    vrooms: "tambien",
+    sabroso: "tambien",
+    ucuenca: "tambien",
+  }
+
+  const [revealed, setRevealed] = useState({})
+
+  const toggleReveal = (key) => {
+    const group = REVEAL_GROUPS[key]
+    setRevealed(prev => ({
+      ...prev,
+      [group]: prev[group] === key ? null : key
+    }))
+  }
   
   const showGreeting = () => {
     const time = new Date().getHours()
@@ -52,9 +74,9 @@ export default function Home() {
         <div className=" leading-snug mt-2">
           <div className="flex max-w-2xl pl-8 md:pl-16 pr-12 md:pr-24">
             <div className="mr-2 text-xl">☞</div>
-            <div>Nací en un eclipse, <span className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200 animate-anibg" onClick={()=> setReveal("eclipse")}>y no cualquier eclipse.</span></div>
+            <div>Nací en un eclipse, <span className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200 animate-anibg" onClick={()=> toggleReveal("eclipse")}>y no cualquier eclipse.</span></div>
           </div>
-          {reveal === "eclipse" && 
+          {revealed.eclipse === "eclipse" && 
             <div className="my-4 mr-6">
               <Eclipse/>
             </div>
@@ -75,9 +97,9 @@ export default function Home() {
         <div className=" leading-snug mt-2">
           <div className="flex max-w-2xl pl-8 md:pl-16 pr-12 md:pr-24">
             <div className="mr-2 text-xl">☞</div>
-            <div>Hicimos una <span className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200" onClick={()=> setReveal("raja")}>revista digital moderadamente escandalosa.</span></div>
+            <div>Hicimos una <span className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200" onClick={()=> toggleReveal("raja")}>revista digital moderadamente escandalosa.</span></div>
           </div> 
-          {reveal === "raja" && 
+          {revealed.raja === "raja" && 
             <div className="my-4 mr-6">
               <Raja/>
             </div>
@@ -86,24 +108,24 @@ export default function Home() {
         <div className=" leading-snug mt-2">
           <div className="flex max-w-2xl pl-8 md:pl-16 pr-12 md:pr-24">
             <div className="mr-2 text-xl">☞</div>
-            <div>Hicimos <span onClick={()=> setReveal("eltiempo")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">periódicos que salían todos los días</span>, <span onClick={()=> setReveal("bienal")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">catálogos de crípticas bienales</span>, <span onClick={()=> setReveal("lynx")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">prototipos y manuales para software financiero</span>, <span onClick={()=> setReveal("bgmagazine")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">revistas muy vistosas en papel de alto gramaje.</span></div>
+            <div>Hicimos <span onClick={()=> toggleReveal("eltiempo")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">periódicos que salían todos los días</span>, <span onClick={()=> toggleReveal("bienal")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">catálogos de crípticas bienales</span>, <span onClick={()=> toggleReveal("lynx")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">prototipos y manuales para software financiero</span>, <span onClick={()=> toggleReveal("bgmagazine")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">revistas muy vistosas en papel de alto gramaje.</span></div>
           </div>
-            {reveal === "eltiempo" && 
+            {revealed.periodicos === "eltiempo" && 
             <div className="my-4 mr-6">
               <ElTiempo/>
             </div>
             }
-            {reveal === "lynx" && 
+            {revealed.periodicos === "lynx" && 
             <div className="my-4 mr-6">
               <Lynx/>
             </div>
             }
-            {reveal === "bienal" && 
+            {revealed.periodicos === "bienal" && 
             <div className="my-4 mr-6">
               <Bienal/>
             </div>
             }
-            {reveal === "bgmagazine" && 
+            {revealed.periodicos === "bgmagazine" && 
             <div className="my-4 mr-6">
               <BgMagazine/>
             </div>
@@ -118,9 +140,9 @@ export default function Home() {
         <div className=" leading-snug mt-2">
           <div className="flex max-w-2xl pl-8 md:pl-16 pr-12 md:pr-24">
             <div className="mr-2 text-xl">☞</div>
-            <div>Hicimos <span onClick={()=> setReveal("ubank")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">muchas apps</span> para muchos bancos con las que se ha ahorrado muchos millones de dólares.</div>
+            <div>Hicimos <span onClick={()=> toggleReveal("ubank")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">muchas apps</span> para muchos bancos con las que se ha ahorrado muchos millones de dólares.</div>
           </div>
-          {reveal === "ubank" && 
+          {revealed.ubank === "ubank" && 
             <div className="my-4 mr-6">
               <Ubank/>
             </div>
@@ -129,30 +151,30 @@ export default function Home() {
         <div className=" leading-snug mt-2">
           <div className="flex max-w-2xl pl-8 md:pl-16 pr-12 md:pr-24">
             <div className="mr-2 text-xl">☞</div>
-            <div>También <span onClick={()=> setReveal("airpals")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">levantamos una aplicación web para un courier neoyorquino</span>, <span onClick={() => setReveal("vrooms")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">organizamos congregaciones postadolescentes</span> 
-              <span onClick={ () => setReveal("sabroso")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">, construimos una plataforma de almuerzos corporativos,</span>&nbsp; 
-<span onClick={ () => setReveal("ucuenca")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">
+            <div>También <span onClick={()=> toggleReveal("airpals")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">levantamos una aplicación web para un courier neoyorquino</span>, <span onClick={() => toggleReveal("vrooms")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">organizamos congregaciones postadolescentes</span> 
+              <span onClick={ () => toggleReveal("sabroso")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">, construimos una plataforma de almuerzos corporativos,</span>&nbsp; 
+<span onClick={ () => toggleReveal("ucuenca")} className="font-bold underline cursor-pointer bg-yellow-100 hover:bg-yellow-200">
                 compilamos un catálogo editorial universitario.
                 </span>
                 
               &nbsp;En esas estamos.</div>
           </div>
-            {reveal === "airpals" && 
+            {revealed.tambien === "airpals" && 
             <div className="my-4 mr-6">
               <Airpals/>
             </div>
             }
-            {reveal === "vrooms" && 
+            {revealed.tambien === "vrooms" && 
             <div className="my-4 mr-6">
               <Vrooms/>
             </div>
             }
-            {reveal === "sabroso" && 
+            {revealed.tambien === "sabroso" && 
             <div className="my-4 mr-6">
               <Sabroso/>
             </div>
             }
-            {reveal === "ucuenca" && 
+            {revealed.tambien === "ucuenca" && 
             <div className="my-4 mr-6">
               <UCuenca/>
             </div>
